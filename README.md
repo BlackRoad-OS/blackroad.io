@@ -1,92 +1,48 @@
-# blackroad.io
+<!-- BlackRoad SEO Enhanced -->
 
-The Hub — BlackRoad's central platform with template library and dynamic content.
+# ulackroad.io
 
-## Features
+> Part of **[BlackRoad OS](https://blackroad.io)** — Sovereign Computing for Everyone
 
-- **Template Library** (`/templates/*`) — Fetch components, layouts, and page templates for other BlackRoad sites
-- **Dynamic Content** — D1-backed pages, domains, GitHub orgs, and redirects
-- **API Endpoints** — `/api/stats`, `/api/domains`, `/api/orgs`, `/api/health`
-- **Design System** — Grayscale-first with accent gradient
+[![BlackRoad OS](https://img.shields.io/badge/BlackRoad-OS-ff1d6c?style=for-the-badge)](https://blackroad.io)
+[![BlackRoad OS](https://img.shields.io/badge/Org-BlackRoad-OS-2979ff?style=for-the-badge)](https://github.com/BlackRoad-OS)
+[![License](https://img.shields.io/badge/License-Proprietary-f5a623?style=for-the-badge)](LICENSE)
 
-## Stack
+**ulackroad.io** is part of the **BlackRoad OS** ecosystem — a sovereign, distributed operating system built on edge computing, local AI, and mesh networking by **BlackRoad OS, Inc.**
 
-- **Runtime**: Cloudflare Workers
-- **Database**: Cloudflare D1 (`blackroad-os-main`)
-- **Cache**: Cloudflare KV (`TEMPLATES`, `CONTENT`)
-- **DNS**: Cloudflare
+## About BlackRoad OS
 
-## Development
+BlackRoad OS is a sovereign computing platform that runs AI locally on your own hardware. No cloud dependencies. No API keys. No surveillance. Built by [BlackRoad OS, Inc.](https://github.com/BlackRoad-OS-Inc), a Delaware C-Corp founded in 2025.
 
-```bash
-npm install
-npm run dev        # Local development
-npm run deploy     # Deploy to Cloudflare
-```
+### Key Features
+- **Local AI** — Run LLMs on Raspberry Pi, Hailo-8, and commodity hardware
+- **Mesh Networking** — WireGuard VPN, NATS pub/sub, peer-to-peer communication
+- **Edge Computing** — 52 TOPS of AI acceleration across a Pi fleet
+- **Self-Hosted Everything** — Git, DNS, storage, CI/CD, chat — all sovereign
+- **Zero Cloud Dependencies** — Your data stays on your hardware
 
-## Database Setup
+### The BlackRoad Ecosystem
+| Organization | Focus |
+|---|---|
+| [BlackRoad OS](https://github.com/BlackRoad-OS) | Core platform and applications |
+| [BlackRoad OS, Inc.](https://github.com/BlackRoad-OS-Inc) | Corporate and enterprise |
+| [BlackRoad AI](https://github.com/BlackRoad-AI) | Artificial intelligence and ML |
+| [BlackRoad Hardware](https://github.com/BlackRoad-Hardware) | Edge hardware and IoT |
+| [BlackRoad Security](https://github.com/BlackRoad-Security) | Cybersecurity and auditing |
+| [BlackRoad Quantum](https://github.com/BlackRoad-Quantum) | Quantum computing research |
+| [BlackRoad Agents](https://github.com/BlackRoad-Agents) | Autonomous AI agents |
+| [BlackRoad Network](https://github.com/BlackRoad-Network) | Mesh and distributed networking |
+| [BlackRoad Education](https://github.com/BlackRoad-Education) | Learning and tutoring platforms |
+| [BlackRoad Labs](https://github.com/BlackRoad-Labs) | Research and experiments |
+| [BlackRoad Cloud](https://github.com/BlackRoad-Cloud) | Self-hosted cloud infrastructure |
+| [BlackRoad Forge](https://github.com/BlackRoad-Forge) | Developer tools and utilities |
 
-```bash
-npm run db:init    # Create tables
-npm run db:seed    # Seed initial data
-```
+### Links
+- **Website**: [blackroad.io](https://blackroad.io)
+- **Documentation**: [docs.blackroad.io](https://docs.blackroad.io)
+- **Chat**: [chat.blackroad.io](https://chat.blackroad.io)
+- **Search**: [search.blackroad.io](https://search.blackroad.io)
 
-## Project Structure
+---
 
-```
-├── src/
-│   ├── index.js           # Main worker entry
-│   ├── pages/
-│   │   └── index.js       # All site pages
-│   ├── templates/
-│   │   ├── base.js        # CSS, header, footer, layout
-│   │   └── library.js     # Raw templates for fetching
-│   └── lib/
-│       └── ...            # Utilities
-├── schema.sql             # D1 schema
-├── seed.sql               # Initial data
-├── wrangler.toml          # Cloudflare config
-└── package.json
-```
 
-## Template Library
-
-Other sites can fetch templates:
-
-```js
-const css = await fetch('https://blackroad.io/templates/base.css').then(r => r.text());
-const header = await fetch('https://blackroad.io/templates/components/header').then(r => r.text());
-const layout = await fetch('https://blackroad.io/templates/layouts/base').then(r => r.text());
-
-const page = layout
-  .replace('{Title}', 'My Page')
-  .replace('{Header}', header)
-  .replace('{Body}', '<h1>Hello</h1>')
-  .replace('{Footer}', footer);
-```
-
-## API
-
-| Endpoint | Description |
-|----------|-------------|
-| `GET /api/stats` | Returns agent count, domains, orgs, repos |
-| `GET /api/domains` | List all domains from D1 |
-| `GET /api/orgs` | List all GitHub orgs from D1 |
-| `GET /api/health` | Health check |
-
-## Routes
-
-| Path | Description |
-|------|-------------|
-| `/` | Home |
-| `/connect` | Platform connections |
-| `/ecosystem` | Infrastructure overview |
-| `/github` | GitHub orgs |
-| `/domains` | Domain registry |
-| `/templates` | Template library index |
-| `/design` | Design system reference |
-| `/about` | Company info |
-
-## License
-
-MIT — BlackRoad OS, Inc.
